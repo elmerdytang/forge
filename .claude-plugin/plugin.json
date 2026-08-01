@@ -1,0 +1,13 @@
+{
+  "name": "forge",
+  "version": "1.0.0",
+  "description": "FORGE — a document-driven multi-agent delivery pipeline. Turns a client problem into a validated framework and a consistent delivered outcome, with blind validators, human gates, and per-stage metrics.",
+  "author": {
+    "name": "Elmer Dy Tang",
+    "email": "elmerdytang@gmail.com"
+  },
+  "homepage": "https://github.com/elmerdytang/forge",
+  "repository": "https://github.com/elmerdytang/forge",
+  "license": "MIT",
+  "keywords": ["pipeline", "agents", "consulting", "delivery", "framework", "validation", "erp"]
+}

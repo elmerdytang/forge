@@ -1,0 +1,18 @@
+{
+  "_doc": "Per-engagement stage scorecard. One entry appended per stage completion. Defect attribution: tag defects with the stage that CREATED them, not the stage that caught them.",
+  "engagement": "",
+  "runs": [
+    {
+      "run_id": "",
+      "date": "",
+      "stages": {
+        "problem":   { "gate_a_clean_signoff": null, "cost_est": null, "reframe_events_downstream": 0 },
+        "context":   { "v1_first_pass": null, "confirmed_ratio": null, "loops": 0, "cost_est": null, "defects_attributed": 0 },
+        "framework": { "v2_first_pass": null, "traceability_coverage": null, "loops": 0, "cost_est": null, "defects_attributed": 0 },
+        "outcome":   { "golden_replay_pass_rate": null, "v3_first_pass": null, "loops": 0, "cost_est": null },
+        "validators": { "spot_check_overturns": 0, "false_fails": 0 }
+      },
+      "pipeline": { "cycle_time_hours": null, "total_cost_est": null, "interventions": 0, "client_kpi_delivered": null }
+    }
+  ]
+}
