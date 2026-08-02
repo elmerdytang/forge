@@ -37,5 +37,5 @@ installed, use it — it is the full version of these instructions):
    split blocking / non-blocking (non-blocking get an explicit build-against
    assumption).
 
-Self-check against the V1 checklist (in ./qoder/agents/forge-validator.md) before submitting.
+Self-check against the V1 checklist (in ./agents/forge-validator.md) before submitting.
 Set the FORGE header honestly: PASS, or NEEDS_HUMAN with what's missing.

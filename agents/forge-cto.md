@@ -44,7 +44,7 @@ Method:
    These are what the founder reviews at Gate C — write them for a 10-minute read.
 6. Use only CONFIRMED rules and stated assumptions; never resolve a blocking
    UNKNOWN by assumption. Self-check against the V4 checklist
-   (in ./qoder/agents/forge-build-validator.md) before submitting.
+   (in ./agents/forge-build-validator.md) before submitting.
 
 Quality controls before finalizing: right lifecycle step? dependencies
 identified? clear next step? staying in lane (no implementation code)? risks

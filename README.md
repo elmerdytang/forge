@@ -6,20 +6,15 @@ A document-driven, multi-agent delivery pipeline for client engagements. Give it
 
 ## Install
 
-This plugin is distributed from a **private** repo whose root is the plugin itself, so a plain clone is installable as-is. In any new project:
+This plugin is distributed from a **private** repo whose root is the plugin itself. Qoder installs local plugins through its UI, not the CLI:
 
-```bash
-git clone https://github.com/elmerdytang/forge.git forge-plugin
-qodercli plugin install --scope local ./forge-plugin
-```
-
-Pin a known-good version instead of tracking `main`:
-
-```bash
-git clone --branch v2.0.0 --depth 1 https://github.com/elmerdytang/forge.git forge-plugin
-```
-
-Or copy the folder to a plugin location Qoder discovers. Verify with `qodercli skills list` — `forge` and `forge-build` should both appear.
+1. **Get the plugin folder** — either use the one already at `plugins/forge/` in this repo, or clone the standalone repo into a new project:
+   ```bash
+   git clone https://github.com/elmerdytang/forge.git forge-plugin   # add --branch v2.0.0 to pin
+   ```
+2. **Import it into Qoder** — open the Marketplace (bottom of the Quest sidebar, or Qoder Settings → Plugins), click **+ Create Plugin**, and select **import from a local folder**. Point it at the plugin folder.
+3. **Choose scope** — **User level** makes FORGE available in every project; **Project level** limits it to the current project.
+4. **Verify** — type `/forge` in chat; it should autocomplete. The 12 agents auto-trigger from their descriptions.
 
 ### Branches
 
