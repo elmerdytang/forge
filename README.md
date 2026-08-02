@@ -133,10 +133,15 @@ The upstream source at `../../forge-plugin/` remains the editing surface for rol
 Both published branches are `git subtree` splits of the BBVI working copy, so republishing is two commands from the BBVI repo root — no manual file shuffling:
 
 ```bash
-git subtree split --prefix="plugins/forge"  -b forge-dist   && git push forge forge-dist:main --force
-git subtree split --prefix="forge-plugin"   -b forge-claude && git push forge forge-claude:claude --force
+git branch -D forge-dist forge-claude                      # split refuses an existing branch
+git subtree split --prefix="plugins/forge" -b forge-dist   && git push forge forge-dist:main
+git subtree split --prefix="forge-plugin"  -b forge-claude && git push forge forge-claude:claude
 ```
 
-Delete the local `forge-dist` / `forge-claude` branches between runs (`git branch -D`), otherwise the split appends to a stale branch. Tag a new release by pushing the split commit to a tag ref: `git push forge forge-dist:refs/tags/v2.1.0`.
+Repeat splits reuse git's cached commit mapping, so republishing **fast-forwards** — no `--force` needed. Force was only required for the very first push, which replaced v1's unrelated history on `main`.
 
-The `--force` on `main` is expected: each split produces a fresh history with no common ancestor with the previous push.
+Tag a release by pushing the split commit to a tag ref; add `--force` only when moving an existing tag:
+
+```bash
+git push forge forge-dist:refs/tags/v2.1.0
+```
