@@ -1,0 +1,21 @@
+{
+  "name": "forge",
+  "version": "2.0.0",
+  "description": "FORGE \u2014 a document-driven multi-agent delivery pipeline. Phase 1 (/forge): problem \u2192 context \u2192 framework with blind validators and human gates. Phase 2 (/forge-build): proposal \u2192 client signature \u2192 spec \u2192 schema+rules \u2192 migration+UI \u2192 UAT \u2192 acceptance.",
+  "author": {
+    "name": "Elmer Dy Tang",
+    "email": "elmerdytang@gmail.com"
+  },
+  "homepage": "https://github.com/elmerdytang/forge",
+  "repository": "https://github.com/elmerdytang/forge",
+  "license": "MIT",
+  "keywords": [
+    "pipeline",
+    "agents",
+    "consulting",
+    "delivery",
+    "framework",
+    "validation",
+    "erp"
+  ]
+}
