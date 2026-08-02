@@ -6,11 +6,29 @@ A document-driven, multi-agent delivery pipeline for client engagements. Give it
 
 ## Install
 
+This plugin is distributed from a **private** repo whose root is the plugin itself, so a plain clone is installable as-is. In any new project:
+
 ```bash
-qodercli plugin install --scope local ./plugins/forge
+git clone https://github.com/elmerdytang/forge.git forge-plugin
+qodercli plugin install --scope local ./forge-plugin
+```
+
+Pin a known-good version instead of tracking `main`:
+
+```bash
+git clone --branch v2.0.0 --depth 1 https://github.com/elmerdytang/forge.git forge-plugin
 ```
 
 Or copy the folder to a plugin location Qoder discovers. Verify with `qodercli skills list` — `forge` and `forge-build` should both appear.
+
+### Branches
+
+| Ref | Contents |
+| --- | -------- |
+| `main` | This Qoder plugin, `.qoder-plugin/plugin.json` at root — the installable artifact |
+| `v2.0.0` | Tag pinning the current release of `main` |
+| `claude` | Full upstream source distribution: Claude Code plugin plus the `qoder/` port |
+| `claude-v1` | Original v1.0.0 snapshot — 5 agents, Phase 1 only, preserved for history |
 
 ## Use
 
@@ -96,7 +114,7 @@ Each agent may set `model:` in its frontmatter, or you can assign models in Qode
 
 ## Provenance
 
-Converted from the local FORGE source distribution at `../../forge-plugin/`, which ships a Claude Code plugin (`.claude-plugin/`, `agents/`, `skills/`) plus a Qoder port (`qoder/`). Upstream: <https://github.com/elmerdytang/forge>. MIT licensed.
+Converted from the local FORGE source distribution at `../../forge-plugin/`, which ships a Claude Code plugin (`.claude-plugin/`, `agents/`, `skills/`) plus a Qoder port (`qoder/`). That source is published on the [`claude` branch](https://github.com/elmerdytang/forge/tree/claude) of this same repo. MIT licensed.
 
 **Adapted during conversion:**
 - `qoder/skills/forge.md` → `skills/forge/SKILL.md`; `qoder/skills/forge-build.md` → `skills/forge-build/SKILL.md`
@@ -104,10 +122,21 @@ Converted from the local FORGE source distribution at `../../forge-plugin/`, whi
 - `./qoder/../skills/` → `./skills/` in 6 agent files (`forge-context`, `forge-cto`, `forge-debugger`, `forge-framework`, `forge-problem`, `forge-uiux`)
 - Added `version`, `user-invocable`, and `argument-hint` frontmatter to both skills; added the path-convention note
 
-**Not carried over:** `.claude-plugin/` manifests, `README.md`, `WORKFLOW.md`, `SETUP.md`, and `LICENSE` stay with the upstream source distribution — they describe Claude Code packaging and publishing, not this plugin. `WORKFLOW.md` is worth reading there for the full end-to-end narrative.
+**Not carried over:** `.claude-plugin/` manifests, `README.md`, `WORKFLOW.md`, `SETUP.md`, and `LICENSE` stay with the upstream source distribution on the `claude` branch — they describe Claude Code packaging and publishing, not this plugin. `WORKFLOW.md` is worth reading there for the full end-to-end narrative.
 
 **Nothing omitted that the plugin references.** Every template and reference path declared in a skill or agent file exists in this package.
 
 ## Keeping it in sync
 
 The upstream source at `../../forge-plugin/` remains the editing surface for role prompts. After changing an agent prompt or template there, re-copy into this plugin and re-apply the path normalization above. The role prompts, templates, and document contract are the IP; the platform is a disposable executor.
+
+Both published branches are `git subtree` splits of the BBVI working copy, so republishing is two commands from the BBVI repo root — no manual file shuffling:
+
+```bash
+git subtree split --prefix="plugins/forge"  -b forge-dist   && git push forge forge-dist:main --force
+git subtree split --prefix="forge-plugin"   -b forge-claude && git push forge forge-claude:claude --force
+```
+
+Delete the local `forge-dist` / `forge-claude` branches between runs (`git branch -D`), otherwise the split appends to a stale branch. Tag a new release by pushing the split commit to a tag ref: `git push forge forge-dist:refs/tags/v2.1.0`.
+
+The `--force` on `main` is expected: each split produces a fresh history with no common ancestor with the previous push.
