@@ -1,0 +1,11 @@
+# Bug Report: [id]
+- **Reported by / date:** · **Where:** (screen/module, record ID e.g. PRO#)
+- **What happened:** 
+- **What was expected:** 
+- **Repro steps:** 1. 
+- **Evidence:** (screenshot/record ref)
+--- filled by Debugger ---
+- **Reproduced:** yes/no/needs-info
+- **Classification:** DEFECT / GAP / ENHANCEMENT (justification citing spec/rule ID or its absence)
+- **Attributed stage:** · **Severity:** 
+- **Status:** open / at-fix-gate / approved / fixed+verified / rejected / variation-order

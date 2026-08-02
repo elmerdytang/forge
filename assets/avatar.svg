@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="FORGE">
+  <rect width="128" height="128" rx="24" fill="#101828"/>
+  <!-- anvil silhouette -->
+  <path d="M30 62h47c9 0 16-5 19-12l7 4c-4 12-14 20-26 20H58v10h18v10H44V84h14V74H30z" fill="#F79009"/>
+  <rect x="36" y="94" width="30" height="6" rx="3" fill="#F79009" opacity="0.55"/>
+  <!-- spark -->
+  <path d="M92 30l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#FEC84B"/>
+</svg>

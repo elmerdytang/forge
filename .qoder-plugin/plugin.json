@@ -1,0 +1,33 @@
+{
+  "name": "forge",
+  "displayName": "FORGE",
+  "version": "2.0.0",
+  "description": "Document-driven multi-agent delivery pipeline: Phase 1 (/forge) frames the problem, extracts context, and generates a framework with blind validators and human gates; Phase 2 (/forge-build) runs proposal, spec, schema, migration, UI, UAT, and acceptance.",
+  "author": {
+    "name": "Elmer Dy Tang",
+    "email": "elmerdytang@gmail.com"
+  },
+  "homepage": "https://github.com/elmerdytang/forge",
+  "repository": "https://github.com/elmerdytang/forge",
+  "license": "MIT",
+  "logo": "./assets/avatar.svg",
+  "keywords": [
+    "qoder-plugin",
+    "skill",
+    "pipeline",
+    "agents",
+    "consulting",
+    "delivery",
+    "framework",
+    "validation",
+    "erp"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "skill",
+    "agents",
+    "pipeline"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}
