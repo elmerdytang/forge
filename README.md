@@ -68,6 +68,7 @@ checklist, not a negotiation.
 | `skills/forge-build` | Phase 2 orchestrator: proposal → spec → schema → UI → UAT → acceptance |
 | `agents/forge-cfo` | Prices proposals against quantified pain; costs ADRs; gate advisor |
 | `agents/forge-cto` | Spec + ADRs from framework + reference architecture |
+| `agents/forge-ubp-payments` | CTO's UnionBank payments specialist: spec + build of collection, disbursement and reconciliation; carries field notes from the Ice Lang QR Ph build |
 | `agents/forge-data-engineer` | Schema AND business-rules implementation |
 | `agents/forge-migration` | Legacy data ingest + reconciliation report |
 | `agents/forge-uiux` | Workflow-first UI from framework method steps |
