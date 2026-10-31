@@ -60,6 +60,7 @@ These are separate skills because they have different triggers, preconditions, a
 | `forge-validator` | V1/V2/V3 — blind validation against the original Problem Card |
 | `forge-cfo` | Prices proposals against quantified pain; costs ADRs; gate advisor |
 | `forge-cto` | Spec + ADRs from framework + reference architecture |
+| `forge-ubp-payments` | CTO's UnionBank payments specialist: spec + build of collection, disbursement and reconciliation; carries field notes from the Ice Lang QR Ph build |
 | `forge-data-engineer` | Schema and business-rules implementation |
 | `forge-migration` | Legacy data ingest + reconciliation report |
 | `forge-uiux` | Workflow-first UI from framework method steps |
