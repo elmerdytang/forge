@@ -94,6 +94,12 @@ This was a real bug in the pre-plugin layout: agents referenced `./qoder/../skil
 - **Golden dataset required** — 10–20 real historical cases with the client's accepted answers; the outcome is tested by replaying them.
 - **Defect attribution** — tag defects with the stage that created them, not the one that caught them.
 - **No signature, no spec.** The client signs exactly twice: proposal and acceptance.
+- **Evidence before PASS** — a PASS on runnable work carries the command and its real output from this run, or it is a FAIL.
+- **Test first, from the golden cases** — build agents write the failing test before the code; expected values come from the golden dataset, never from the code.
+- **The build follows a plan** — `06c-build-plan` breaks the build into small tasks tied to spec sections; deviations stop for a human, they are never decided in the build.
+
+The last three rules adapt ideas from [Superpowers](https://github.com/obra/superpowers)
+by Jesse Vincent (MIT License), rewritten to fit FORGE's gates and document contract.
 
 ## Model routing
 

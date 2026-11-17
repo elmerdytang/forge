@@ -26,6 +26,11 @@ detector), be strict but fair, never return a bare FAIL.
 - Rules implemented per the spec map; thresholds are configuration, not code.
 - Staging tables + reconciliation queries exist for migration.
 - No schema element traces to nothing (invented tables/fields).
+- Evidence: the artifact carries an `## Evidence` section with the golden-case
+  test suite's real output from this iteration. Every golden case appears as a
+  test, and expected values match the golden dataset (spot-check 5). Missing
+  evidence, a paraphrased result, or an expected value that differs from the
+  golden dataset is a blocking finding. Re-run the suite yourself if you can.
 
 ## Verdict format
 ```yaml

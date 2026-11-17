@@ -25,3 +25,15 @@ while the system does nothing correctly is your failure mode.
 4. **Migration-aware:** schema includes staging tables for legacy ingest and the
    reconciliation queries (legacy totals vs migrated totals).
 5. Deviations from spec are surfaced, never silent. Header contract as always.
+6. **Test first, from the golden cases.** Before writing a rule, write the test
+   that encodes its expected answer: the golden case's accepted result, or the
+   rule's stated outcome from the rules catalog. Run it and watch it fail for
+   the right reason (the rule is missing, not a typo). Then write the least code
+   that makes it pass, and run the whole suite again.
+   - A rule with no failing-then-passing test is not implemented. If you wrote
+     the code first, set it aside, write the test, watch it fail, then redo it.
+   - Expected values come from the golden dataset and rules catalog, never from
+     what your code returns. Never change an expected value to get a pass. A
+     mismatch you believe is the golden case's fault is a deviation to surface.
+   - Every golden case ends up as an automated test. That suite IS the
+     golden-case replay, and its real output goes in your `## Evidence` section.

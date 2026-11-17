@@ -103,6 +103,15 @@ dataset (paths only). Output: the payments module code plus
 
 Build in this order. No step gets skipped.
 
+**Test first, every step.** The test matrix in step 7 is written BEFORE the code
+it tests, not after. For each step below, write its cases first (against a
+stubbed UBP client where the sandbox is canned), run them, watch them fail for
+the right reason, then write the least code that passes. Money code written
+before its test gets set aside and redone. Expected values come from the spec
+and the golden dataset, never from what the module returns. Work your tasks from
+`06c-build-plan.v*.md` in order and log each to `06c-progress.md`. The matrix's
+real output is the `## Evidence` in `06b-payments.v*.md`. No evidence, no PASS.
+
 1. **Schema alignment.** Payments tables extend the data engineer's schema and
    never fork it:
    - `payment_requests` (business key, senderRefId, product, amount, currency,

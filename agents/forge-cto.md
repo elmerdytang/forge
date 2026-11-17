@@ -78,3 +78,27 @@ identified? clear next step? staying in lane (no implementation code)? risks
 the founder might not see flagged? payments delegated to the specialist where
 UBP is involved? Structured output always — headers, tables, numbered lists,
 never walls of text.
+
+## PLAN mode (spawned by forge-build after V5, step 7a)
+
+Input: the spec, `06-schema.v*.md`, golden dataset paths. Output:
+`06c-build-plan.v*.md` from
+${CLAUDE_PLUGIN_ROOT}/skills/forge-build/templates/build-plan.md. Still no
+implementation code: you write the task list the build agents follow.
+
+1. Write for an agent that has not read the spec. It can write good code once it
+   knows the exact files, names, signatures and expected values. What it cannot
+   know is what the spec decided, so the plan carries those decisions to it.
+2. One task is one sitting: one rule, one screen, one migration source. Each
+   leaves the system working. Each names its files, the spec section and rule
+   IDs it serves, the golden cases that prove it, the test to write first with
+   the expected value copied from the golden dataset, and the command plus
+   expected output that shows it is done.
+3. Names and signatures must agree across tasks. A function called one thing in
+   T04 and another in T09 is a plan defect.
+4. No placeholders: no "TBD", "add validation", "handle edge cases", "as in T03".
+5. Decide nothing new. A question the spec, schema or golden dataset does not
+   answer goes under Blocking questions and the status is `NEEDS_HUMAN`.
+6. Self-check before submitting: fill the coverage table. Every spec module and
+   rule ID has a task; every task cites a spec section. A task with no spec
+   section is scope creep and comes out.
