@@ -82,12 +82,23 @@ poll, apply payment), `ubp-uat-request-email.md` (onboarding email that follows 
 
 ## 6. Refunds: transfers, not a refund endpoint
 
+(Ice Lang decided against cash refunds altogether and issues store credit codes redeemable on the POS instead; the notes
+below are what the transfer rail looked like when it was built and probed.)
+
 - There is no QR Ph refund. Refund = a transfer to the payer: `POST /partners/v3/instapay/transfers/single`
   (GCash = bank code **161414**, Maya/PayMaya = **161439**, 59 banks via `/partners/v3/instapay/banks`), or
   `POST /partners/v3/transfers/single` for UB-to-UB. Both credited in under a second in sandbox, status by
   `senderRefId`. InstaPay cap ₱50,000.
 - Partner Disbursement v1 (`/v1/disbursement/single`) needs its own product subscription; v3 transfers worked
   without it.
+- InstaPay v3 needs the app subscribed to **Partner Instapay Fund Transfer 3.0.0**; otherwise `401 Not registered to
+  plan` (the QR Ph subscription does not cover it).
+- The transfer validates addresses: `sender.address.line1` + `city` together **≤ 19 characters**, else 400
+  "Max combined character limit = 19". Numeric `province`/`zipCode`/`country` codes as in UBP's sample (142 / 1900 / 204).
+- `POST` answers `201 SP` ("Sent for processing"), not the final state. Read `GET …/transfers/single/{senderRefId}`:
+  `record.code` `TS` = credited, `TF` = "Failed to credit Beneficiary Account". The sandbox returns TF for any account
+  it does not know and credits only its sample accounts (e.g. `109594480001`); a real mobile number fails there.
+  Decide the refund's outcome from the status read, never from the 201.
 - The payer's wallet number is not in UBP's data; collect it from the customer (a claim step with a photo of the
   receipt and staff approval worked for Ice Lang).
 

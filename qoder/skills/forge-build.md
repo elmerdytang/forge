@@ -47,7 +47,10 @@ explicitly for logo/case-study/referral rights in the proposal, never silently.
 3. **Spec** → invoke `/forge-cto` with the Problem Card, Framework, Context Pack,
    signed proposal, and the reference architecture
    (`./skills/forge-build/references/reference-architecture.md`).
-   Output: `05-spec.v*.md` with ADRs.
+   Output: `05-spec.v*.md` with ADRs. If the engagement moves or reads money
+   through UnionBank, the CTO spawns `forge-ubp-payments` (SPEC mode) for the
+   payments section. Its `05-spec-payments.v*.md` sits in the engagement folder
+   and its ADRs join the Gate C review.
 4. **V4** → invoke `/forge-build-validator` with ONLY the Problem Card, Framework,
    and the spec; checklist V4. Loop per contract.
 5. **GATE C (founder, ~10 min)** → present the ADRs only (with the CFO's
@@ -56,14 +59,59 @@ explicitly for logo/case-study/referral rights in the proposal, never silently.
 6. **Schema + rules** → invoke `/forge-data-engineer` with the spec, Context Pack,
    and golden dataset. Output: `06-schema.v*.md` + rules implementation.
 7. **V5** → validator with the spec, schema, and golden dataset; checklist V5.
+7a. **Build plan (no new gate)** → invoke `/forge-cto` in PLAN mode with the spec,
+   `06-schema.v*.md`, and the golden dataset. Output: `06c-build-plan.v*.md` from
+   `./skills/forge-build/templates/build-plan.md`. It turns
+   steps 7b and 8 into a list of small tasks, each one sitting of work, each
+   naming: the stage that owns it (payments / migration / UI), the exact files it
+   creates or changes, the spec section and rule IDs it serves, the golden cases
+   that prove it, the test to write first, and the command plus expected output
+   that shows it is done. No placeholders ("TBD", "handle edge cases", "similar to
+   task 3"). The plan decides nothing new: anything the spec or schema leaves open
+   is a blocking question (`NEEDS_HUMAN`), not a choice made in the plan. Before
+   it advances, check the plan's coverage table: every spec module and every rule
+   ID maps to at least one task. A gap is a `FAIL` back to the CTO. The founder
+   does not approve the plan. It is derived from artifacts already approved at
+   Gate C and V5.
+7b. **Payments (only if the spec has a module owned by `forge-ubp-payments`)** →
+   invoke `/forge-ubp-payments` in BUILD mode with the spec, `06-schema.v*.md`, and
+   the golden dataset. Output: the payments module + `06b-payments.v*.md` (test
+   matrix results, deviations). It runs in parallel with step 8 (same inputs:
+   schema + spec). Its sandbox test cases join `golden/`. Schema deviations it
+   raises go back to `forge-data-engineer` → V5 again. Never patch them
+   silently. No UAT or production (real-money) call runs without the founder's
+   explicit approval for that run.
 8. **Migration ∥ UI** → invoke `/forge-migration` and `forge-uiux` in parallel
    (independent inputs, both depend only on schema+spec):
    - migration → scripts + `migration-reconciliation.md`
    - UI → `07-ui/` (workflow-first, fed the Framework's method steps)
+
+   **Working the plan (applies to 7b and 8).** Hand each build agent the path to
+   `06c-build-plan.v*.md`. It works its own tasks in order, test first, and
+   appends one line per finished task to `06c-progress.md` (task id, files
+   touched, the command run, the result). That ledger is append-only and is how
+   a crashed or compacted session resumes: read it, skip what is done, continue.
+
+   - **Default: one agent per stage** works all of its tasks. Cheapest.
+   - **Per-task agents** when a stage has more than about 12 tasks, or its later
+     tasks would otherwise run on a tired context: spawn one fresh agent per
+     task with the stage agent's role, the single task brief, and paths only.
+     After each task, spawn a fresh checker with ONLY that task brief, the spec
+     sections it cites, and the diff. The checker answers two things: does the
+     change do what the spec section says, and does the task's evidence prove
+     it. A fail goes back to the task's agent, loop cap 3. Record which mode was
+     used in the scorecard, with task count and loops.
+   - **Deviations stop the line.** If a task cannot be done as the spec, schema
+     or golden dataset says, the agent does not pick an answer and move on. It
+     records the conflict, sets `NEEDS_HUMAN`, and the other tasks that do not
+     depend on it continue. No ruling is ever made inside the ledger.
+   - A task is done only with evidence, per the document contract.
 9. **Local deploy** → assemble and deploy locally. Then invoke `/forge-outcome`
    (Phase 1 agent) to generate the UAT script from the golden dataset using
    `./skills/forge-build/templates/uat-script.md` →
-   `08-uat-script.v1.md`.
+   `08-uat-script.v1.md`. If a payments module exists, the script must include
+   its failure paths (insufficient funds, TF, timeout → status check, duplicate
+   senderRefId, recon mismatch).
 10. **GATE D (founder runs the UAT script)** → before handing the script to the
     founder, invoke `/forge-debugger` to run the visual sweep (capture + review per
     its checklist); visual findings join the bug queue. Then the founder runs the
@@ -82,7 +130,25 @@ explicitly for logo/case-study/referral rights in the proposal, never silently.
     pre-filled from the proposal's acceptance criteria and the replay results.
     Client signs → engagement status: DELIVERED. Update registry + scorecard.
 
-12. **Extraction pass (after acceptance — the compounding step)** → spawn
+12. **GO-LIVE (acceptance is not production)** → generate the go-live plan
+    (`./skills/forge-build/templates/golive-plan.md`) and the
+    turnover record (`.../turnover.md`). Non-negotiable before cutover:
+    **accounts and secrets transferred to the CLIENT** (a system running on the
+    builder's accounts is a dependency neither side wants — learned the hard
+    way), security + data-privacy review passed, migration rehearsed with a
+    matching reconciliation, rollback plan written, staff trained. If a payments
+    module exists, attach `forge-ubp-payments`'s environment promotion checklist:
+    UBP UAT and production credentials issued in the client's name and held in
+    the client's secret store, and a minimum-amount live test approved by the
+    founder. Then cutover in a low-volume window; legacy goes read-only, never
+    deleted.
+13. **HYPERCARE** (window defined in the proposal) → daily Debugger triage on
+    the bug queue; exit only on the stated criteria AND a KPI baseline captured
+    against the Problem Card targets. If a payments module exists, its daily
+    reconciliation must run clean (or have every exception owned and closed)
+    before exit. That measurement is the case study — and the evidence for the
+    next client in the vertical.
+14. **Extraction pass (after hypercare exit — the compounding step)** → spawn
     `forge-cto` in retrospective mode with the full artifact chain, scorecard,
     intervention log, and UAT defect list. It updates
     `./skills/forge-build/references/reference-architecture.md`
@@ -91,7 +157,8 @@ explicitly for logo/case-study/referral rights in the proposal, never silently.
       as source
     - new recurring patterns discovered → added as PROPOSED
     - defect patterns by attributed stage → one-line prompt fixes suggested for
-      the responsible agent files
+      the responsible agent files (including `forge-ubp-payments`'s Knowledge
+      Pack when UBP facts proved stale)
     This is why build #5 costs half of build #1: every delivered system makes
     the CTO agent's starting point richer. Skipping this step throws away the
     engagement's most reusable output.
@@ -118,4 +185,6 @@ then Problem Card v+1 if accepted.
 Same as Phase 1: headers + registry on every transition, intervention log for
 every human change, scorecard entries per stage (V4/V5 first-pass rates, loops,
 golden-replay pass rate, migration reconciliation result, UAT defect count by
-attributed stage).
+attributed stage, and for payments builds: P-checklist pass and day-1 recon
+result; for the build plan: task count, per-stage or per-task mode, loops per
+task, PASS artifacts bounced for missing evidence, and deviations raised).

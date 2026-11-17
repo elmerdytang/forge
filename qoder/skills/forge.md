@@ -72,6 +72,26 @@ at any stage, set `NEEDS_HUMAN`, update the registry, tell the user precisely wh
 is stuck and why, and stop. Pipeline state lives in the files, not in your
 memory — a crashed session resumes from the artifacts.
 
+### Evidence before PASS
+
+`status: PASS` is a claim, and a claim needs proof. Any artifact whose PASS rests
+on something that can be run (tests, a golden-case replay, a build, a migration
+reconciliation, a query, a screenshot sweep) must carry an `## Evidence` section:
+
+- the exact command or check that was run, in THIS run — not an earlier one;
+- its real output, trimmed to the lines that prove the claim (counts, pass/fail
+  totals, exit code), copied, never paraphrased;
+- one line stating what that output proves.
+
+"Should pass", "looks correct", "tests were updated", or a result remembered from
+a previous iteration are not evidence. If a check could not be run, the agent
+says so, says why, and sets `NEEDS_HUMAN` instead of PASS.
+
+You enforce this mechanically, like the header: a PASS artifact for runnable work
+with no `## Evidence` section is treated as `FAIL` (finding: "no evidence") and
+goes back to its generator. That counts as an iteration. Validators re-run or
+spot-check the evidence where they can; they never take it on trust.
+
 ## Pipeline sequence
 
 Spawn each stage as a subagent. Pass file PATHS, not file contents — each agent
@@ -85,6 +105,12 @@ rubber-stamps.
    sentence, top quantified pains, proposed KPIs, and open questions. Ask for
    sign-off — "is this the real problem?" Do not proceed without it. On edits,
    write v2 and log the intervention.
+2b. **Diagnosis Brief (the free client deliverable)** → once signed off, generate
+   the 2-page client-facing version using
+   `./skills/forge-build/templates/diagnosis-brief.md`. The
+   Problem Card is internal (tags, citations, research); the Brief is what the
+   owner reads — their language, their numbers, the after-state, no methodology.
+   This is the pitch and it is given free.
 3. **Context** → `forge-context`. Output: `02-context-pack.v*.md` plus
    `research/*.memo.md`. The golden dataset (10–20 real historical cases with the
    client's accepted answers) is required, not optional — without it V3 cannot

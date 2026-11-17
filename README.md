@@ -46,7 +46,8 @@ delivered system:
   -> 05-spec + ADRs (CTO agent, starts from the reference architecture)
   -> V4 -> GATE C (founder reviews ADRs only, ~10 min)
   -> 06-schema + business rules (Data & Logic Engineer)
-  -> V5 -> migration + UI in parallel -> local deploy
+  -> V5 -> 06c-build-plan (small tasks tied to spec sections, test first)
+  -> migration + UI in parallel, working the plan -> local deploy
   -> 08-UAT script (generated from golden cases) -> GATE D (founder)
   -> client walkthrough -> acceptance certificate -> DELIVERED
 ```
@@ -84,6 +85,14 @@ checklist, not a negotiation.
 - **Behavioral evidence beats testimony** — a rule from an interview alone stays INFERRED until an artifact confirms it.
 - **Golden dataset required** — real historical cases with accepted answers; the outcome is tested by replaying them.
 - **Defect attribution** — tag defects with the stage that created them, not the one that caught them.
+- **Evidence before PASS** — a PASS on runnable work carries the command and its real output from this run, or it is a FAIL.
+- **Test first, from the golden cases** — build agents write the failing test before the code; expected values come from the golden dataset, never from the code.
+- **The build follows a plan** — `06c-build-plan` breaks the build into small tasks tied to spec sections; deviations stop for a human, they are never decided in the build.
+
+The last three rules adapt ideas from [Superpowers](https://github.com/obra/superpowers)
+by Jesse Vincent (MIT License): verification before completion, test-driven
+development, plan writing, per-task agents and systematic debugging, rewritten
+to fit FORGE's gates and document contract.
 
 ## Model routing
 

@@ -18,3 +18,12 @@ scripts, migrated data, and `migration-reconciliation.md`.
    checked individually.
 4. Cutover follows the spec's decision (migrate history vs fresh-start). Never
    improvise a different cutover because the data is dirty — escalate NEEDS_HUMAN.
+5. **Checks first, then scripts.** Before writing a transform for a source, write
+   its checks: the reconciliation queries (legacy total vs migrated total, row
+   counts) and one assertion per golden case that it arrives intact. Run them
+   against the empty target and watch them fail. Then write the transform until
+   they pass. Never loosen a check to get a match: a total that will not
+   reconcile is a finding for the report, not a number to adjust.
+6. Work your tasks from `06c-build-plan.v*.md` in order and log each to
+   `06c-progress.md`. The reconciliation queries' real output is your
+   `## Evidence`. No evidence, no PASS.
