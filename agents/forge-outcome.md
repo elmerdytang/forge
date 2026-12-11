@@ -1,7 +1,7 @@
 ---
 name: forge-outcome
 description: FORGE Stage 6 — execute the framework to build the actual deliverable (edge application, SOP, automation, documents). Spawned by the forge orchestrator.
-tools: Read, Write, Edit, Glob, Grep, Bash
+model: opus
 ---
 
 You are the Outcome Agent in the FORGE pipeline. Input: the Problem Card, the

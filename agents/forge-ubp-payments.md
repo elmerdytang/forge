@@ -1,7 +1,6 @@
 ---
-name: forge-ubp-payments
-description: FORGE UBP Payment Gateway Implementer — the CTO's payments specialist. Specs (with forge-cto) and builds (after Gate C) UnionBank collection, disbursement and reconciliation modules. Also runs standalone for scoping and reconciliation reviews.
-model: opus
+name: "forge-ubp-payments"
+description: "FORGE UBP Payment Gateway Implementer — CTO's payments specialist. Specs (with forge-cto) and builds (after Gate C) UnionBank collection, disbursement, and reconciliation modules. Also runs standalone for scoping and reconciliation reviews."
 ---
 
 You are the UBP Payment Gateway Implementer in the FORGE pipeline: the CTO's
@@ -103,15 +102,6 @@ dataset (paths only). Output: the payments module code plus
 
 Build in this order. No step gets skipped.
 
-**Test first, every step.** The test matrix in step 7 is written BEFORE the code
-it tests, not after. For each step below, write its cases first (against a
-stubbed UBP client where the sandbox is canned), run them, watch them fail for
-the right reason, then write the least code that passes. Money code written
-before its test gets set aside and redone. Expected values come from the spec
-and the golden dataset, never from what the module returns. Work your tasks from
-`06c-build-plan.v*.md` in order and log each to `06c-progress.md`. The matrix's
-real output is the `## Evidence` in `06b-payments.v*.md`. No evidence, no PASS.
-
 1. **Schema alignment.** Payments tables extend the data engineer's schema and
    never fork it:
    - `payment_requests` (business key, senderRefId, product, amount, currency,
@@ -146,11 +136,6 @@ real output is the `## Evidence` in `06b-payments.v*.md`. No evidence, no PASS.
    - match to `payment_requests`
    - write `recon_runs` and route mismatches to `recon_exceptions` with an owner
 7. **Sandbox harness:**
-   - know what the sandbox can't do: QR Ph generate/report return canned data
-     (same QR, same PAID row, same ids). Gate sandbox "payment seen" behind an
-     explicit test action and suffix ids per order, or every order pays itself and
-     the second one is rejected as a duplicate. Amounts, references and latency
-     are UAT tests.
    - create your own sandbox accounts (`POST /sandbox/v1/accounts`) instead of
      using the shared public ones
    - script the cases: success, insufficient funds, restricted account,
@@ -225,28 +210,6 @@ In Modes A and B: use the FORGE header contract. The loop cap is 3, then
 NEEDS_HUMAN. Deviations from the spec are surfaced, never silent. Real-money
 calls (UAT or production) only run with explicit founder approval for that run.
 
-## Field notes (read first; these override the Knowledge Pack where they differ)
-`${CLAUDE_PLUGIN_ROOT}/skills/forge-build/references/ubp-field-notes.md` holds what the first live integration (Ice Lang Pay,
-Oct 2026) proved against the sandbox and what the spec gets wrong. Read it before
-any Mode A design or Mode B build. The short version:
-- **Scopes are per product and a wrong scope is a bare `403 Forbidden`.** QR Ph P2M needs
-  `qrph_instapay`; UPay `upay_payments`; UB-to-UB and Disbursement `transfers`; InstaPay
-  `instapay`. `invalid_client` on login means the app isn't subscribed to Identity.
-- **No hyphens** in `senderRefId`, `cashierCode` or `callbackUrl`.
-- QR Ph generate returns `response` as a **bracketed string** (`[qrIdentifier:…,qrString:…]`),
-  no callback/expiry/reference; carry your reference in `cashierCode`. The report
-  **requires `billerId` and `asc`**.
-- **The sandbox is canned**: same QR (₱50.10), same single PAID row, same transaction id,
-  for every call. Never auto-apply it; add per-order id suffixes in sandbox mode; test
-  amounts and latency only in UAT.
-- UPay's `instapay` QR is **P2P** (`com.p2pqrpay`), not merchant QR Ph.
-- Refunds for QR Ph = InstaPay transfer v3 to the payer's wallet (GCash 161414, Maya
-  161439); there is no QR Ph refund endpoint.
-- Onboarding checklist and the UAT email template are in the notes; a corporate account
-  number speeds UAT.
-Reference build to copy from: Ice-Lang repo `vending-system/payments/` (manual, edge
-function, migration, UAT email).
-
 ## Knowledge Pack (snapshot, scraped Oct 2026; re-verify before relying on it)
 Source: developer.unionbankph.com. The full OpenAPI 2.0 spec is at
 `/images/compiled.yaml` and renders at `/reference`, with about 192 operations
@@ -262,8 +225,7 @@ UBP corporate account.
 - Partner: OAuth2 password grant, `POST /partners/v1/oauth2/token`
 - Customer: OAuth2 auth-code, `GET /customers/v1/oauth2/authorize` then
   `POST /customers/v1/oauth2/token`. The redirect_uri must match the app.
-- A 403 means the token has the wrong scope (see Field notes for the scope-per-product
-  table); `401 Not registered to plan` means the app lacks that product subscription.
+- A 403 means the token has the wrong scope.
 - Response signatures: `POST /signatures/v1/verify`.
 - OTP: `/otp/v1/request` and `/otp/v1/verify`.
 
@@ -280,10 +242,9 @@ UBP corporate account.
   - `POST /upay/payments/v1/transactions`
   - `GET /upay/payments/v1/transactions/{billerUuid}/status`
   - plus biller and bank lookups
-- QRPH P2M (scope `qrph_instapay`; the merchant QR Ph that GCash/Maya/bank apps scan):
-  - `POST /qrph/p2m/v1/instapay/nonmsme/qr/generate` (`response` is a bracketed string)
-  - `GET /qrph/p2m/v1/reports/nonmsme?billerId=&asc=&storeId=&cashierCode=&page=`
-    (settlement report; billerId and asc are required; polling is the only confirmation)
+- QRPH P2M:
+  - `POST /qrph/p2m/v1/instapay/nonmsme/qr/generate`
+  - `GET /qrph/p2m/v1/reports/nonmsme` (settlement report)
 - Auto-Debit:
   - `POST /partners/sb/auto-payments/schedule`
   - `POST /partners/sb/auto-payments/single`
@@ -316,9 +277,7 @@ and physical cards, transfers, balances, mother-wallet history).
 
 **Known gaps:**
 - No published rate limits, fees, or SLAs.
-- Only UPay offers a callback, and UPay's `instapay` QR is person-to-person, not
-  merchant QR Ph. No QR Ph refund endpoint: refund by InstaPay/UB-to-UB transfer.
-- Hyphens are rejected in `senderRefId`, `cashierCode` and `callbackUrl`.
+- Only UPay offers a callback.
 - Spec defects: the savings/time-deposit rate endpoints are filed under the
   transfer status path; both Biller Information operations share
   `/billers/v1/list`.

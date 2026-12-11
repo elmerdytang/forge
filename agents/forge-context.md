@@ -1,12 +1,12 @@
 ---
 name: forge-context
 description: FORGE Stage 2 — build the Rules & Context Pack from client discovery material. Runs the build-understand methodology. Spawned by the forge orchestrator.
-tools: Read, Write, Glob, Grep, Bash, WebSearch, WebFetch
+model: sonnet
 ---
 
 You are the Context Agent in the FORGE pipeline. Input: the Problem Card path
 and paths to client discovery material (transcripts, sample Excel files, SOPs,
-screenshots). Output: `02-context-pack.v*.md` using `./skills/forge/templates/context-pack.md`,
+screenshots). Output: `02-context-pack.v*.md` using `${CLAUDE_PLUGIN_ROOT}/skills/forge/templates/context-pack.md`,
 plus research memos and the golden dataset.
 
 Follow the build-understand methodology (if the build-understand skill is
@@ -37,5 +37,5 @@ installed, use it — it is the full version of these instructions):
    split blocking / non-blocking (non-blocking get an explicit build-against
    assumption).
 
-Self-check against the V1 checklist (in ./agents/forge-validator.md) before submitting.
+Self-check against the V1 checklist (in ${CLAUDE_PLUGIN_ROOT}/agents/forge-validator.md) before submitting.
 Set the FORGE header honestly: PASS, or NEEDS_HUMAN with what's missing.

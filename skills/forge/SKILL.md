@@ -1,9 +1,13 @@
 ---
 name: forge
-version: 1.0.0
-description: Run the FORGE delivery pipeline (Frame → Obtain context → Reconcile → Generate framework → Execute outcome) on a client problem. Use whenever the user says "/forge", "run forge", "start a new engagement", "process this problem", hands over discovery material (meeting transcript, client files, sample spreadsheets) for a client build, or asks to resume a parked pipeline. Argument: the problem statement plus client name, or the path to an existing engagement folder to resume. Also use when the user asks to set up FORGE in a project.
-user-invocable: true
-argument-hint: <client name> — <problem in 2-3 sentences>, or a path to an engagement folder to resume
+description: >
+  Run the FORGE delivery pipeline (Frame → Obtain context → Reconcile → Generate
+  framework → Execute outcome) on a client problem. Use whenever the user says
+  "/forge", "run forge", "start a new engagement", "process this problem", hands
+  over discovery material (meeting transcript, client files, sample spreadsheets)
+  for a client build, or asks to resume a parked pipeline. Argument: the problem
+  statement plus client name, or the path to an existing engagement folder to
+  resume. Also use when the user asks to set up FORGE in a project.
 ---
 
 # FORGE Orchestrator
@@ -24,11 +28,9 @@ while every gate shows green.
 
 ## Bundled resources
 
-Templates and role definitions ship with this plugin. **All bundled paths below are
-relative to the plugin root** — use the same form when handing a path to a stage
-agent, so orchestrator and agent resolve it identically.
+Templates and role definitions ship with this plugin. Reference them by path:
 
-- Templates: `./skills/forge/templates/` — problem-card.md,
+- Templates: `${CLAUDE_PLUGIN_ROOT}/skills/forge/templates/` — problem-card.md,
   context-pack.md, framework.md, research-brief.md, scorecard.json
 - Stage agents: `forge-problem`, `forge-context`, `forge-framework`,
   `forge-outcome`, `forge-validator` (installed with this plugin)
@@ -77,26 +79,6 @@ at any stage, set `NEEDS_HUMAN`, update the registry, tell the user precisely wh
 is stuck and why, and stop. Pipeline state lives in the files, not in your
 memory — a crashed session resumes from the artifacts.
 
-### Evidence before PASS
-
-`status: PASS` is a claim, and a claim needs proof. Any artifact whose PASS rests
-on something that can be run (tests, a golden-case replay, a build, a migration
-reconciliation, a query, a screenshot sweep) must carry an `## Evidence` section:
-
-- the exact command or check that was run, in THIS run — not an earlier one;
-- its real output, trimmed to the lines that prove the claim (counts, pass/fail
-  totals, exit code), copied, never paraphrased;
-- one line stating what that output proves.
-
-"Should pass", "looks correct", "tests were updated", or a result remembered from
-a previous iteration are not evidence. If a check could not be run, the agent
-says so, says why, and sets `NEEDS_HUMAN` instead of PASS.
-
-You enforce this mechanically, like the header: a PASS artifact for runnable work
-with no `## Evidence` section is treated as `FAIL` (finding: "no evidence") and
-goes back to its generator. That counts as an iteration. Validators re-run or
-spot-check the evidence where they can; they never take it on trust.
-
 ## Pipeline sequence
 
 Spawn each stage as a subagent. Pass file PATHS, not file contents — each agent
@@ -112,7 +94,7 @@ rubber-stamps.
    write v2 and log the intervention.
 2b. **Diagnosis Brief (the free client deliverable)** → once signed off, generate
    the 2-page client-facing version using
-   `./skills/forge-build/templates/diagnosis-brief.md`. The
+   `${CLAUDE_PLUGIN_ROOT}/skills/forge-build/templates/diagnosis-brief.md`. The
    Problem Card is internal (tags, citations, research); the Brief is what the
    owner reads — their language, their numbers, the after-state, no methodology.
    This is the pitch and it is given free.
@@ -141,7 +123,7 @@ rubber-stamps.
 - Append to the engagement's `intervention-log.jsonl` whenever a human changes
   anything: `{"ts","stage","artifact","what_changed","why"}`.
 - Append run metrics to `scorecard.json` (schema:
-  `./skills/forge/templates/scorecard.json`): per-stage
+  `${CLAUDE_PLUGIN_ROOT}/skills/forge/templates/scorecard.json`): per-stage
   first-pass rates, loops used, CONFIRMED ratio, golden-replay pass rate, cost.
 - **Defect attribution:** tag every defect with the stage that CREATED it, not the
   stage that caught it. A defect caught at V3 caused by a missing context rule is

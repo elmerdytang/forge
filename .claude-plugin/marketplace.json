@@ -1,0 +1,16 @@
+{
+  "name": "forge",
+  "description": "FORGE delivery pipeline for client engagements",
+  "version": "2.0.0",
+  "owner": {
+    "name": "Elmer Dy Tang",
+    "email": "elmerdytang@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "forge",
+      "description": "Document-driven multi-agent delivery pipeline: discovery (Frame\u2192Obtain\u2192Reconcile\u2192Generate\u2192Execute) plus build phase (proposal, spec, schema, migration, UI, UAT, acceptance).",
+      "source": "./"
+    }
+  ]
+}
