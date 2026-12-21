@@ -4,7 +4,7 @@ FORGE is a Claude Code plugin: `/forge` (Phase 1) and `/forge-build` (Phase 2).
 
 ## Before you start
 1. Claude Code installed and signed in with your company Claude account.
-2. GitHub access to `elmerdytang/forge` (private repo). Ask Elmer to add you as a collaborator.
+2. No GitHub access request needed: `elmerdytang/forge` is a public repo.
 3. Git can reach GitHub from your terminal. Check with: `gh auth status` (or a working SSH key).
 
 ## Install (terminal)
@@ -25,7 +25,7 @@ Restart Claude Code, then check:
 ```
 
 ## Troubleshooting
-- "Repository not found": you are not a collaborator yet, or Git is not signed in to GitHub.
+- "Repository not found": check the repo name and your network.
 - Commands missing after install: restart Claude Code, then run `claude --debug` and look for "loading plugin".
 - Still stuck: send Elmer the debug lines.
 

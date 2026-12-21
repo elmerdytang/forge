@@ -74,6 +74,10 @@ checklist, not a negotiation.
 | `agents/forge-migration` | Legacy data ingest + reconciliation report |
 | `agents/forge-uiux` | Workflow-first UI from framework method steps |
 | `agents/forge-build-validator` | V4/V5 — blind validation for the build phase |
+| `skills/forge-cmo`, `skills/forge-cmo-local` | Marketing orchestrators (general, and location-based businesses) |
+| `skills/forge-marketing`, `skills/forge-marketing-validator` | 9-step campaign playbook and its blind gates M1–M3 |
+| `skills/forge-cmo-crew`, `skills/forge-crew-*` | Prospecting, content, ads, community and retention crew |
+| `skills/forge-contract` | Module contracts: owners, data shapes, seams |
 
 ## Design rules
 

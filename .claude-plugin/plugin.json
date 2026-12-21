@@ -1,7 +1,7 @@
 {
   "name": "forge",
-  "version": "2.0.0",
-  "description": "FORGE \u2014 a document-driven multi-agent delivery pipeline. Phase 1 (/forge): problem \u2192 context \u2192 framework with blind validators and human gates. Phase 2 (/forge-build): proposal \u2192 client signature \u2192 spec \u2192 schema+rules \u2192 migration+UI \u2192 UAT \u2192 acceptance.",
+  "version": "2.1.0",
+  "description": "FORGE: delivery pipeline (/forge, /forge-build), marketing (CMO and crew), and payment/mini-program helpers. Marketing: CMO and crew on a 9-step sales and marketing framework.",
   "author": {
     "name": "Elmer Dy Tang",
     "email": "elmerdytang@gmail.com"
