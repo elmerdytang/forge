@@ -79,6 +79,14 @@ checklist, not a negotiation.
 | `skills/forge-cmo-crew`, `skills/forge-crew-*` | Prospecting, content, ads, community and retention crew |
 | `skills/forge-contract` | Module contracts: owners, data shapes, seams |
 
+### Using one role on its own
+
+All 13 roles also work outside a FORGE run. Each file has a standalone mode that
+says what to use it for, what it needs, what it gives back, where it stops and who
+it hands off to. For example: "Use forge-debugger on this broken report" or "Use
+forge-cfo to check this price". Working roles load one business's facts per job.
+The two validators load none, so their check stays blind.
+
 ## Design rules
 
 - **Artifacts are append-only.** Versions, never overwrites — the diffs are training data.
