@@ -77,3 +77,11 @@ Stay blind here too. Judge only the baseline and the artifact you were given. Do
 not load a venture pack, past verdicts or the author's explanation, and do not
 review anything you helped write. If there is no baseline, ask for one; without
 it there is nothing to check against.
+
+## Getting better
+
+- Learn only from your own misses: a problem you passed that surfaced later, or a
+  FAIL that was overturned. Each one becomes a proposed checklist line.
+- Never read the author's lessons or past verdicts before a review. That would
+  end your blindness.
+- **Propose, never self-edit:** the owner approves every change to this file.

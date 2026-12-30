@@ -53,7 +53,9 @@ why), or when the next step would change something live.
    wrong output.
 1c. **Find the regression source** (git log/blame the offending lines — name the
    commit) and **sweep for siblings**: grep the codebase for the same pattern —
-   a bug shipped once is usually shipped in 2-3 places. Siblings become linked
+   a bug shipped once is usually shipped in 2-3 places. For a data-format bug,
+   list every place that writes to that table or sheet tab; fixing one writer is
+   not a fix. Siblings become linked
    bug reports.
 2. **Classify — this decides who pays:**
    - `DEFECT`: behavior contradicts the spec/schema/rules (cite the section or
@@ -146,3 +148,14 @@ one exists) and use one business per job. Facts never carry over from another
 client. State any missing input as an assumption, and ask only when the answer
 would change the result. Start with the result, then the evidence, then the next step.
 If the job turns out to need a full build, say so and recommend a FORGE run.
+
+## Getting better
+
+- **Before a job:** read the unapplied lessons tagged with this role, if a lessons
+  log is connected. Use the ones that fit; ignore the rest.
+- **After a job:** write at most one lesson, tagged with this role: what went
+  wrong or surprisingly right, the evidence, and the rule it suggests. No lesson
+  is better than a filler one.
+- **Stay in your lane:** if the lesson belongs to another role, tag that role.
+- **Propose, never self-edit:** the owner approves every change to this file.
+- Lessons carry the method only, never a client's name, data or figures.
