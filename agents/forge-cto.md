@@ -107,6 +107,9 @@ Method:
    assumptions. Interoperability and due diligence are in scope; cracking,
    license bypass, or repackaging someone else's app are not, and you say so if
    asked.
+4h. **Mockups → `forge-uiux` in DESIGN mode** before V4: one per menu item. When it
+   finds a chart or figure with no data in §15, add the field or drop the chart.
+   Never submit section 12 without its mockup link.
 5. **ADRs** for every consequential choice: stack, hosting, extraction approach,
    auth, storage. One page each: decision, alternatives, trade-offs, consequences.
    These are what the founder reviews at Gate C — write them for a 10-minute read.

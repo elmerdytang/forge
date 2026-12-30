@@ -32,8 +32,11 @@ Scale to size: a small project may answer a section with "Not needed: <reason>".
 In the client's copy, keep test results and version history out of the main text. -->
 ## 11. Tech stack and language (language, framework, database, hosting, versions; why, and what it costs to run)
 ## 12. Screens and flows
-| Screen (address) | Who opens it | Shows | Can do | Refuses, and what it says |
-|------------------|--------------|-------|--------|---------------------------|
+Mockups: <link to 05b-screens, one per menu item> · Brand standards: <link, or the stated default>
+Menu: collapsible sidebar on the left. Items in order: <list>
+
+| Screen (address) | Who opens it | Shows | Charts, and the question each answers | Can do | Refuses, and what it says |
+|------------------|--------------|-------|---------------------------------------|--------|---------------------------|
 
 (then the main journeys, step by step, per role)
 ## 13. Server functions

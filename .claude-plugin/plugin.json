@@ -1,6 +1,6 @@
 {
   "name": "forge",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "FORGE: delivery pipeline (/forge, /forge-build), marketing (CMO and crew), and payment/mini-program helpers. Marketing: CMO and crew on a 9-step sales and marketing framework.",
   "author": {
     "name": "Elmer Dy Tang",

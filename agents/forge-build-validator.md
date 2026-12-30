@@ -22,6 +22,10 @@ detector), be strict but fair, never return a bare FAIL.
   a developer would have to stop and ask, and every place two sections contradict
   each other (numbers, limits, roles, states). Any such gap is blocking unless it
   is listed in §18 with who answers it.
+- Every menu item in §12 has a mockup in `05b-screens`, and every figure or chart
+  drawn has its data in §15. The menu is a left collapsible sidebar. Brand
+  standards are linked, or a default is stated. A screen without a mockup is
+  blocking.
 - Sections 11-18 are each filled in, or say "Not needed: <reason>". A blank or
   missing section is blocking; a weak reason is a finding.
 
