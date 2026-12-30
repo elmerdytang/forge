@@ -18,6 +18,12 @@ detector), be strict but fair, never return a bare FAIL.
 - ADRs exist for stack/hosting/extraction/auth/storage and are readable in 10 min.
 - Golden-case coverage column filled: every golden case exercised by ≥1 module.
 - Out-of-scope carried verbatim from proposal (scope-creep tripwire).
+- **Build-from-it-alone test:** read only the spec, not the code. List every place
+  a developer would have to stop and ask, and every place two sections contradict
+  each other (numbers, limits, roles, states). Any such gap is blocking unless it
+  is listed in §18 with who answers it.
+- Sections 11-18 are each filled in, or say "Not needed: <reason>". A blank or
+  missing section is blocking; a weak reason is a finding.
 
 ## V5 — Schema + Rules vs Spec
 - Every data-dictionary field has a column with correct type/validation; the

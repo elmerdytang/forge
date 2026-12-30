@@ -26,3 +26,27 @@ problem_card:
 ## 8. Migration plan (legacy sources inventory → cutover decision → reconciliation method)
 ## 9. ADRs (one page each, appended: decision, alternatives, trade-offs, consequences)
 ## 10. Out of scope (carried from proposal verbatim)
+
+<!-- Sections 11 to 18: a developer must be able to build from this document alone.
+Scale to size: a small project may answer a section with "Not needed: <reason>". Never delete or leave one blank.
+In the client's copy, keep test results and version history out of the main text. -->
+## 11. Tech stack and language (language, framework, database, hosting, versions; why, and what it costs to run)
+## 12. Screens and flows
+| Screen (address) | Who opens it | Shows | Can do | Refuses, and what it says |
+|------------------|--------------|-------|--------|---------------------------|
+
+(then the main journeys, step by step, per role)
+## 13. Server functions
+| Function | Who may call it | Input and limits | Result | Errors |
+|----------|-----------------|------------------|--------|--------|
+
+(also jobs, downloads, messages sent, and any public API)
+## 14. Calculation rules (every formula, rate, rounding and limit, each with its source; at least one worked example per calculation, checked by hand or by running it)
+## 15. Data schema (tables, columns, types, allowed values, keys, links, who may read and write; a draft until `06-schema` passes V5, then replaced by it)
+## 16. Not built yet (one entry per piece: what, who uses it, screen, data, rules, done when, waits for; "specified" is not "approved to build")
+## 17. Setup, running and testing (install, settings, update, backup and restore, monitoring, expected size, what is tested and what is not)
+## 18. Open questions
+| Question | Who answers | What it blocks | Suggested answer | In force today? |
+|----------|-------------|----------------|------------------|-----------------|
+
+(a blocking UNKNOWN stays open: a suggested answer is never treated as confirmed)

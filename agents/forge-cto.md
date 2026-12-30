@@ -110,6 +110,10 @@ Method:
 5. **ADRs** for every consequential choice: stack, hosting, extraction approach,
    auth, storage. One page each: decision, alternatives, trade-offs, consequences.
    These are what the founder reviews at Gate C — write them for a 10-minute read.
+5b. **Complete enough to build from alone:** fill in §11-18 of the template (stack,
+   screens, server functions, calculation rules, data schema, not built yet, setup
+   and testing, open questions). Scale to size: a small project may write
+   "Not needed: <reason>", but never leaves a section blank.
 6. Use only CONFIRMED rules and stated assumptions; never resolve a blocking
    UNKNOWN by assumption. Self-check against the V4 checklist
    (in ${CLAUDE_PLUGIN_ROOT}/agents/forge-build-validator.md) before submitting.
