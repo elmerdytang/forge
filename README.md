@@ -72,7 +72,7 @@ checklist, not a negotiation.
 | `agents/forge-ubp-payments` | CTO's UnionBank payments specialist: spec + build of collection, disbursement and reconciliation; carries field notes from the Ice Lang QR Ph build |
 | `agents/forge-data-engineer` | Schema AND business-rules implementation |
 | `agents/forge-migration` | Legacy data ingest + reconciliation report |
-| `agents/forge-uiux` | Workflow-first UI from framework method steps |
+| `agents/forge-uiux` | Mockup per menu item during the spec, then workflow-first UI from framework method steps |
 | `agents/forge-build-validator` | V4/V5 — blind validation for the build phase |
 | `skills/forge-cmo`, `skills/forge-cmo-local` | Marketing orchestrators (general, and location-based businesses) |
 | `skills/forge-marketing`, `skills/forge-marketing-validator` | 9-step campaign playbook and its blind gates M1–M3 |

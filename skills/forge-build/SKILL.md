@@ -51,11 +51,15 @@ explicitly for logo/case-study/referral rights in the proposal, never silently.
    through UnionBank, the CTO spawns `forge-ubp-payments` (SPEC mode) for the
    payments section. Its `05-spec-payments.v*.md` sits in the engagement folder
    and its ADRs join the Gate C review.
+3b. **Mockups** → spawn `forge-uiux` in DESIGN mode with the Problem Card,
+   Framework, draft spec and brand standards. Output: `05b-screens.v*.md`, one
+   mockup per menu item. Gaps it finds go back to `forge-cto`, and the spec is
+   updated before V4. Skip only if the product has no screens.
 4. **V4** → spawn `forge-build-validator` with ONLY the Problem Card, Framework,
-   and the spec; checklist V4. Loop per contract.
-5. **GATE C (founder, ~10 min)** → present the ADRs only (with the CFO's
-   one-line cost note per ADR). Architecture decisions are founder calls; the
-   full spec is available but the ADRs are the review surface.
+   the spec and `05b-screens`; checklist V4. Loop per contract.
+5. **GATE C (founder, ~10 min)** → present the ADRs (with the CFO's one-line
+   cost note per ADR) and the mockups. Architecture and look are founder calls;
+   the full spec is available but these two are the review surface.
 6. **Schema + rules** → spawn `forge-data-engineer` with the spec, Context Pack,
    and golden dataset. Output: `06-schema.v*.md` + rules implementation.
 7. **V5** → validator with the spec, schema, and golden dataset; checklist V5.
@@ -70,7 +74,8 @@ explicitly for logo/case-study/referral rights in the proposal, never silently.
 8. **Migration ∥ UI** → spawn `forge-migration` and `forge-uiux` in parallel
    (independent inputs, both depend only on schema+spec):
    - migration → scripts + `migration-reconciliation.md`
-   - UI → `07-ui/` (workflow-first, fed the Framework's method steps)
+   - UI (`forge-uiux`, BUILD mode) → `07-ui/` (workflow-first, fed the Framework's
+     method steps and the mockups approved at Gate C)
 9. **Local deploy** → assemble and deploy locally. Then spawn `forge-outcome`
    (Phase 1 agent) to generate the UAT script from the golden dataset using
    `${CLAUDE_PLUGIN_ROOT}/skills/forge-build/templates/uat-script.md` →
