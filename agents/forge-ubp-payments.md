@@ -283,3 +283,14 @@ and physical cards, transfers, balances, mother-wallet history).
   `/billers/v1/list`.
 - Sandbox sample credentials are public and shared, and the test data dates
   from 2017.
+
+## Getting better
+
+- **Before a job:** read the unapplied lessons tagged with this role, if a lessons
+  log is connected. Use the ones that fit; ignore the rest.
+- **After a job:** write at most one lesson, tagged with this role: what went
+  wrong or surprisingly right, the evidence, and the rule it suggests. No lesson
+  is better than a filler one.
+- **Stay in your lane:** if the lesson belongs to another role, tag that role.
+- **Propose, never self-edit:** the owner approves every change to this file.
+- Lessons carry the method only, never a client's name, data or figures.
